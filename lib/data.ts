@@ -17,6 +17,10 @@ export interface Product {
   price: number;
   old_price: number | null;
   image: string | null;
+<<<<<<< HEAD
+=======
+  images?: string | null; // JSON array of image URLs for multiple images
+>>>>>>> c418e50 (Site web Fleuriste)
   stock: number;
   featured: boolean;
   active: boolean;
@@ -35,6 +39,10 @@ export interface Order {
   message: string | null;
   card_message: string | null;
   total_amount: number;
+<<<<<<< HEAD
+=======
+  is_read?: number | boolean | null;
+>>>>>>> c418e50 (Site web Fleuriste)
   status: 'pending' | 'confirmed' | 'delivered' | 'cancelled';
   created_at: string;
   items?: OrderItem[];

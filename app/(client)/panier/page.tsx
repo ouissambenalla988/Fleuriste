@@ -7,9 +7,68 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Minus, Plus, Trash2, ShoppingBag, ArrowLeft, ArrowRight } from "lucide-react";
+<<<<<<< HEAD
 
 export default function PanierPage() {
   const { items, updateQuantity, removeItem, totalPrice, clearCart } = useCart();
+=======
+import { useEffect, useState } from "react";
+
+export default function PanierPage() {
+  const { items, updateQuantity, removeItem, totalPrice, clearCart } = useCart();
+  const [isMounted, setIsMounted] = useState(false);
+
+  const getImageSrc = (image: unknown, images?: unknown) => {
+    if (!image && !images) return "/placeholder.svg";
+    if (!image && images) return getImageSrc(images, undefined);
+    if (Array.isArray(image)) {
+      const first = image[0];
+      return typeof first === "string" && first.trim() ? normalizeImagePath(first) : "/placeholder.svg";
+    }
+    if (typeof image === "string") {
+      const trimmed = image.trim();
+      if (!trimmed) return "/placeholder.svg";
+      if (trimmed.startsWith("[")) {
+        try {
+          const parsed = JSON.parse(trimmed);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            const first = parsed[0];
+            return typeof first === "string" && first.trim() ? normalizeImagePath(first) : "/placeholder.svg";
+          }
+        } catch {
+          return normalizeImagePath(trimmed);
+        }
+      }
+      return normalizeImagePath(trimmed);
+    }
+    return "/placeholder.svg";
+  };
+
+  const normalizeImagePath = (src: string) => {
+    const cleaned = src.replace(/\\/g, "/").replace(/^public\//, "");
+    if (cleaned.startsWith("http://") || cleaned.startsWith("https://")) return cleaned;
+    if (cleaned.startsWith("/")) return cleaned;
+    return `/${cleaned}`;
+  };
+
+  useEffect(() => {
+    setIsMounted(true);
+    console.log("✅ Panier page mounted, items:", items);
+  }, [items]);
+
+  // Show loading state until component is mounted
+  if (!isMounted) {
+    return (
+      <div className="min-h-screen bg-background">
+        <div className="mx-auto max-w-7xl px-4 py-16 lg:px-8">
+          <div className="flex items-center justify-center py-16">
+            <p className="text-muted-foreground">Chargement du panier...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+>>>>>>> c418e50 (Site web Fleuriste)
 
   if (items.length === 0) {
     return (
@@ -43,12 +102,21 @@ export default function PanierPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
+<<<<<<< HEAD
       <div className="bg-gradient-to-br from-primary/10 via-secondary to-accent/10 py-12">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <h1 className="font-serif text-4xl font-bold text-foreground">
             Mon Panier
           </h1>
           <p className="mt-2 text-muted-foreground">
+=======
+      <div className="bg-gradient-to-br from-primary/10 via-secondary to-accent/10 py-6 md:py-12">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+          <h1 className="font-serif text-2xl font-bold text-foreground md:text-4xl">
+            Mon Panier
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground md:mt-2 md:text-base">
+>>>>>>> c418e50 (Site web Fleuriste)
             {items.length} article{items.length > 1 ? "s" : ""} dans votre panier
           </p>
         </div>
@@ -77,10 +145,18 @@ export default function PanierPage() {
                     <div className="flex gap-4">
                       <div className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-lg">
                         <Image
+<<<<<<< HEAD
                           src={item.product.image || "/placeholder.svg"}
                           alt={item.product.name}
                           fill
                           className="object-cover"
+=======
+                          src={getImageSrc(item.product.image, item.product.images)}
+                          alt={item.product.name}
+                          fill
+                          className="object-cover"
+                          sizes="96px"
+>>>>>>> c418e50 (Site web Fleuriste)
                         />
                       </div>
                       <div className="flex flex-1 flex-col justify-between">

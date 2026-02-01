@@ -7,7 +7,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/lib/cart-context";
+<<<<<<< HEAD
 import { generateOrderNumber } from "@/lib/data";
+=======
+>>>>>>> c418e50 (Site web Fleuriste)
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -38,6 +41,14 @@ export default function CommandePage() {
   const { items, totalPrice, clearCart } = useCart();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+<<<<<<< HEAD
+=======
+  React.useEffect(() => {
+    if (items.length === 0 && !isSuccess) {
+      router.push("/panier");
+    }
+  }, [items.length, isSuccess, router]);
+>>>>>>> c418e50 (Site web Fleuriste)
   const [orderNumber, setOrderNumber] = useState("");
 
   const [formData, setFormData] = useState({
@@ -88,6 +99,7 @@ export default function CommandePage() {
 
     setIsSubmitting(true);
 
+<<<<<<< HEAD
     // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, 1500));
 
@@ -96,6 +108,77 @@ export default function CommandePage() {
     setIsSuccess(true);
     clearCart();
     setIsSubmitting(false);
+=======
+    try {
+      // Prepare order data
+      const orderData = {
+        customer_name: formData.customer_name,
+        customer_email: formData.customer_email,
+        customer_phone: formData.customer_phone,
+        delivery_address: formData.delivery_address,
+        delivery_city: formData.delivery_city,
+        delivery_date: formData.delivery_date || undefined,
+        card_message: formData.card_message || undefined,
+        message: formData.message || undefined,
+        items: items.map((item) => ({
+          product_id: item.product.id,
+          product_name: item.product.name,
+          quantity: item.quantity,
+          price: item.product.price,
+        })),
+        total_price: totalPrice,
+        delivery_fee: deliveryFee,
+        final_total: finalTotal,
+      };
+
+      // Send order to API
+      const response = await fetch("/api/orders/create", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(orderData),
+      });
+
+      if (!response.ok) {
+        let errorData: any = {};
+        const contentType = response.headers.get("content-type");
+        
+        try {
+          if (contentType?.includes("application/json")) {
+            errorData = await response.json();
+          } else {
+            const text = await response.text();
+            errorData = { rawText: text };
+          }
+        } catch (e) {
+          errorData = { parseError: String(e) };
+        }
+
+        console.error("❌ API Error Response:", {
+          status: response.status,
+          statusText: response.statusText,
+          contentType,
+          error: errorData,
+        });
+        throw new Error(
+          errorData.error || 
+          errorData.details || 
+          errorData.rawText ||
+          `API Error: ${response.status} ${response.statusText}`
+        );
+      }
+
+      const result = await response.json();
+      setOrderNumber(result.orderNumber);
+      setIsSuccess(true);
+      clearCart();
+    } catch (error) {
+      console.error("❌ Error submitting order:", error);
+      const errorMessage = error instanceof Error ? error.message : "Failed to submit order. Please try again.";
+      setErrors({ submit: errorMessage });
+    } finally {
+      setIsSubmitting(false);
+    }
+>>>>>>> c418e50 (Site web Fleuriste)
   };
 
   const handleChange = (
@@ -108,8 +191,13 @@ export default function CommandePage() {
     }
   };
 
+<<<<<<< HEAD
   if (items.length === 0 && !isSuccess) {
     router.push("/panier");
+=======
+
+  if (items.length === 0 && !isSuccess) {
+>>>>>>> c418e50 (Site web Fleuriste)
     return null;
   }
 
@@ -141,8 +229,23 @@ export default function CommandePage() {
               <p className="text-sm text-muted-foreground">
                 Un email de confirmation a été envoyé à {formData.customer_email}
               </p>
+<<<<<<< HEAD
             </CardContent>
             <CardFooter className="flex flex-col gap-3">
+=======
+              <div className="rounded-lg bg-blue-50 p-4 text-center">
+                <p className="text-sm text-blue-800">
+                  💡 Vous pouvez suivre votre commande à tout moment avec le numéro ci-dessus
+                </p>
+              </div>
+            </CardContent>
+            <CardFooter className="flex flex-col gap-3">
+              <Link href={`/suivi-commande?orderNumber=${orderNumber}&email=${formData.customer_email}`} className="w-full">
+                <Button className="w-full bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 hover:opacity-90">
+                  Suivre ma Commande
+                </Button>
+              </Link>
+>>>>>>> c418e50 (Site web Fleuriste)
               <Link href="/boutique" className="w-full">
                 <Button className="w-full">Continuer vos achats</Button>
               </Link>
@@ -184,6 +287,17 @@ export default function CommandePage() {
           <div className="grid gap-8 lg:grid-cols-3">
             {/* Form */}
             <div className="space-y-6 lg:col-span-2">
+<<<<<<< HEAD
+=======
+              {/* Error Message */}
+              {errors.submit && (
+                <div className="rounded-lg bg-destructive/10 p-4 text-destructive">
+                  <p className="font-semibold">Erreur lors de la création de la commande:</p>
+                  <p className="text-sm mt-1">{errors.submit}</p>
+                </div>
+              )}
+
+>>>>>>> c418e50 (Site web Fleuriste)
               {/* Personal Info */}
               <Card>
                 <CardHeader>

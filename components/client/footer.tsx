@@ -3,7 +3,11 @@ import { Flower2, MapPin, Phone, Mail, Clock } from "lucide-react";
 
 export function Footer() {
   return (
+<<<<<<< HEAD
     <footer className="bg-sidebar text-sidebar-foreground">
+=======
+    <footer className="bg-sidebar text-sidebar-foreground pt-12 md:pt-0 mb-20 md:mb-0">
+>>>>>>> c418e50 (Site web Fleuriste)
       <div className="mx-auto max-w-7xl px-4 py-12 lg:px-8">
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}

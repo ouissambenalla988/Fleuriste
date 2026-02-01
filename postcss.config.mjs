@@ -3,6 +3,12 @@ const config = {
   plugins: {
     '@tailwindcss/postcss': {},
   },
+<<<<<<< HEAD
 }
 
 export default config
+=======
+};
+
+export default config;
+>>>>>>> c418e50 (Site web Fleuriste)

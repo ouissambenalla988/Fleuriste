@@ -1,10 +1,14 @@
 {
   "compilerOptions": {
+<<<<<<< HEAD
     "lib": [
       "dom",
       "dom.iterable",
       "esnext"
     ],
+=======
+    "lib": ["dom", "dom.iterable", "esnext"],
+>>>>>>> c418e50 (Site web Fleuriste)
     "allowJs": true,
     "target": "ES6",
     "skipLibCheck": true,
@@ -23,9 +27,13 @@
       }
     ],
     "paths": {
+<<<<<<< HEAD
       "@/*": [
         "./*"
       ]
+=======
+      "@/*": ["./*"]
+>>>>>>> c418e50 (Site web Fleuriste)
     }
   },
   "include": [
@@ -35,7 +43,11 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
+<<<<<<< HEAD
   "exclude": [
     "node_modules"
   ]
+=======
+  "exclude": ["node_modules"]
+>>>>>>> c418e50 (Site web Fleuriste)
 }

@@ -1,4 +1,9 @@
 import React from "react"
+<<<<<<< HEAD
+=======
+import { AuthProvider } from "@/lib/auth-context";
+import { CartProvider } from "@/lib/cart-context";
+>>>>>>> c418e50 (Site web Fleuriste)
 import type { Metadata } from 'next'
 import { Playfair_Display, Lato } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
@@ -39,7 +44,15 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body className={`${playfair.variable} ${lato.variable} font-sans antialiased`}>
+<<<<<<< HEAD
         {children}
+=======
+        <AuthProvider>
+          <CartProvider>
+            {children}
+          </CartProvider>
+        </AuthProvider>
+>>>>>>> c418e50 (Site web Fleuriste)
         <Analytics />
       </body>
     </html>

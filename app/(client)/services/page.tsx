@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import Image from "next/image";
 import Link from "next/link";
 import { services } from "@/lib/data";
@@ -6,6 +7,51 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, CheckCircle } from "lucide-react";
 
 export default function ServicesPage() {
+=======
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { ArrowRight, CheckCircle } from "lucide-react";
+import type { Service } from "@/lib/data";
+
+export default function ServicesPage() {
+  const [services, setServices] = useState<Service[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("/api/services");
+        
+        if (!response.ok) {
+          throw new Error("Failed to fetch services");
+        }
+        
+        const servicesData = await response.json();
+        setServices(Array.isArray(servicesData) ? servicesData : []);
+      } catch (error) {
+        console.error("❌ Error fetching services:", error);
+        setServices([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    fetchData();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <p className="text-muted-foreground">Chargement...</p>
+      </div>
+    );
+  }
+>>>>>>> c418e50 (Site web Fleuriste)
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}

@@ -19,7 +19,11 @@ interface AuthContextType {
   admin: Admin | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+<<<<<<< HEAD
   login: (email: string, password: string) => Promise<boolean>;
+=======
+  login: (email: string, password: string, rememberMe?: boolean) => Promise<boolean>;
+>>>>>>> c418e50 (Site web Fleuriste)
   logout: () => void;
 }
 
@@ -39,18 +43,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // Check for existing session on mount
   useEffect(() => {
+<<<<<<< HEAD
     const storedAdmin = localStorage.getItem("admin_session");
+=======
+    if (typeof window === "undefined") {
+      setIsLoading(false);
+      return;
+    }
+
+    let storedAdmin = localStorage.getItem("admin_session");
+    if (!storedAdmin) {
+      storedAdmin = sessionStorage.getItem("admin_session");
+    }
+>>>>>>> c418e50 (Site web Fleuriste)
     if (storedAdmin) {
       try {
         setAdmin(JSON.parse(storedAdmin));
       } catch {
         localStorage.removeItem("admin_session");
+<<<<<<< HEAD
+=======
+        sessionStorage.removeItem("admin_session");
+>>>>>>> c418e50 (Site web Fleuriste)
       }
     }
     setIsLoading(false);
   }, []);
 
+<<<<<<< HEAD
   const login = useCallback(async (email: string, password: string) => {
+=======
+  const login = useCallback(async (email: string, password: string, rememberMe: boolean = false) => {
+>>>>>>> c418e50 (Site web Fleuriste)
     // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, 500));
 
@@ -62,7 +86,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         email: MOCK_ADMIN.email,
       };
       setAdmin(adminData);
+<<<<<<< HEAD
       localStorage.setItem("admin_session", JSON.stringify(adminData));
+=======
+      
+      if (typeof window !== "undefined") {
+        if (rememberMe) {
+          localStorage.setItem("admin_session", JSON.stringify(adminData));
+          sessionStorage.removeItem("admin_session");
+        } else {
+          sessionStorage.setItem("admin_session", JSON.stringify(adminData));
+          localStorage.removeItem("admin_session");
+        }
+      }
+>>>>>>> c418e50 (Site web Fleuriste)
       return true;
     }
     return false;
@@ -70,7 +107,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(() => {
     setAdmin(null);
+<<<<<<< HEAD
     localStorage.removeItem("admin_session");
+=======
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("admin_session");
+      sessionStorage.removeItem("admin_session");
+      window.location.href = "/admin/login";
+    }
+>>>>>>> c418e50 (Site web Fleuriste)
   }, []);
 
   return (

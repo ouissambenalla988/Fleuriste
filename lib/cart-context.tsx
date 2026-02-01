@@ -1,6 +1,10 @@
 "use client";
 
+<<<<<<< HEAD
 import { createContext, useContext, useState, useCallback, type ReactNode } from "react";
+=======
+import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from "react";
+>>>>>>> c418e50 (Site web Fleuriste)
 import type { Product, CartItem } from "./data";
 
 interface CartContextType {
@@ -14,9 +18,47 @@ interface CartContextType {
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
+<<<<<<< HEAD
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
+=======
+const CART_STORAGE_KEY = "e-commerce-cart";
+
+export function CartProvider({ children }: { children: ReactNode }) {
+  const [items, setItems] = useState<CartItem[]>([]);
+  const [isMounted, setIsMounted] = useState(false);
+
+  // Load cart from localStorage on mount
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+        if (savedCart) {
+          const parsedCart = JSON.parse(savedCart);
+          console.log("✅ Cart loaded from localStorage:", parsedCart);
+          setItems(Array.isArray(parsedCart) ? parsedCart : []);
+        }
+      } catch (error) {
+        console.error("❌ Error loading cart from localStorage:", error);
+        setItems([]);
+      }
+      setIsMounted(true);
+    }
+  }, []);
+
+  // Save cart to localStorage whenever it changes
+  useEffect(() => {
+    if (typeof window !== "undefined" && isMounted) {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+        console.log("✅ Cart saved to localStorage:", items);
+      } catch (error) {
+        console.error("❌ Error saving cart to localStorage:", error);
+      }
+    }
+  }, [items, isMounted]);
+>>>>>>> c418e50 (Site web Fleuriste)
 
   const addItem = useCallback((product: Product, quantity = 1) => {
     setItems((current) => {

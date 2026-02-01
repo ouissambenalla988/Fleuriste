@@ -5,12 +5,20 @@ import * as LabelPrimitive from '@radix-ui/react-label'
 import { Slot } from '@radix-ui/react-slot'
 import {
   Controller,
+<<<<<<< HEAD
   FormProvider,
   useFormContext,
   useFormState,
   type ControllerProps,
   type FieldPath,
   type FieldValues,
+=======
+  ControllerProps,
+  FieldPath,
+  FieldValues,
+  FormProvider,
+  useFormContext,
+>>>>>>> c418e50 (Site web Fleuriste)
 } from 'react-hook-form'
 
 import { cn } from '@/lib/utils'
@@ -45,8 +53,13 @@ const FormField = <
 const useFormField = () => {
   const fieldContext = React.useContext(FormFieldContext)
   const itemContext = React.useContext(FormItemContext)
+<<<<<<< HEAD
   const { getFieldState } = useFormContext()
   const formState = useFormState({ name: fieldContext.name })
+=======
+  const { getFieldState, formState } = useFormContext()
+
+>>>>>>> c418e50 (Site web Fleuriste)
   const fieldState = getFieldState(fieldContext.name, formState)
 
   if (!fieldContext) {
@@ -73,11 +86,19 @@ const FormItemContext = React.createContext<FormItemContextValue>(
   {} as FormItemContextValue,
 )
 
+<<<<<<< HEAD
 function FormItem({ className, ...props }: React.ComponentProps<'div'>) {
+=======
+const FormItem = React.forwardRef<
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement>
+>(({ className, ...props }, ref) => {
+>>>>>>> c418e50 (Site web Fleuriste)
   const id = React.useId()
 
   return (
     <FormItemContext.Provider value={{ id }}>
+<<<<<<< HEAD
       <div
         data-slot="form-item"
         className={cn('grid gap-2', className)}
@@ -91,25 +112,56 @@ function FormLabel({
   className,
   ...props
 }: React.ComponentProps<typeof LabelPrimitive.Root>) {
+=======
+      <div ref={ref} className={cn('space-y-2', className)} {...props} />
+    </FormItemContext.Provider>
+  )
+})
+FormItem.displayName = 'FormItem'
+
+const FormLabel = React.forwardRef<
+  React.ElementRef<typeof LabelPrimitive.Root>,
+  React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root>
+>(({ className, ...props }, ref) => {
+>>>>>>> c418e50 (Site web Fleuriste)
   const { error, formItemId } = useFormField()
 
   return (
     <Label
+<<<<<<< HEAD
       data-slot="form-label"
       data-error={!!error}
       className={cn('data-[error=true]:text-destructive', className)}
+=======
+      ref={ref}
+      className={cn(error && 'text-destructive', className)}
+>>>>>>> c418e50 (Site web Fleuriste)
       htmlFor={formItemId}
       {...props}
     />
   )
+<<<<<<< HEAD
 }
 
 function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
+=======
+})
+FormLabel.displayName = 'FormLabel'
+
+const FormControl = React.forwardRef<
+  React.ElementRef<typeof Slot>,
+  React.ComponentPropsWithoutRef<typeof Slot>
+>(({ ...props }, ref) => {
+>>>>>>> c418e50 (Site web Fleuriste)
   const { error, formItemId, formDescriptionId, formMessageId } = useFormField()
 
   return (
     <Slot
+<<<<<<< HEAD
       data-slot="form-control"
+=======
+      ref={ref}
+>>>>>>> c418e50 (Site web Fleuriste)
       id={formItemId}
       aria-describedby={
         !error
@@ -120,13 +172,24 @@ function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
       {...props}
     />
   )
+<<<<<<< HEAD
 }
 
 function FormDescription({ className, ...props }: React.ComponentProps<'p'>) {
+=======
+})
+FormControl.displayName = 'FormControl'
+
+const FormDescription = React.forwardRef<
+  HTMLParagraphElement,
+  React.HTMLAttributes<HTMLParagraphElement>
+>(({ className, ...props }, ref) => {
+>>>>>>> c418e50 (Site web Fleuriste)
   const { formDescriptionId } = useFormField()
 
   return (
     <p
+<<<<<<< HEAD
       data-slot="form-description"
       id={formDescriptionId}
       className={cn('text-muted-foreground text-sm', className)}
@@ -138,6 +201,23 @@ function FormDescription({ className, ...props }: React.ComponentProps<'p'>) {
 function FormMessage({ className, ...props }: React.ComponentProps<'p'>) {
   const { error, formMessageId } = useFormField()
   const body = error ? String(error?.message ?? '') : props.children
+=======
+      ref={ref}
+      id={formDescriptionId}
+      className={cn('text-sm text-muted-foreground', className)}
+      {...props}
+    />
+  )
+})
+FormDescription.displayName = 'FormDescription'
+
+const FormMessage = React.forwardRef<
+  HTMLParagraphElement,
+  React.HTMLAttributes<HTMLParagraphElement>
+>(({ className, children, ...props }, ref) => {
+  const { error, formMessageId } = useFormField()
+  const body = error ? String(error?.message) : children
+>>>>>>> c418e50 (Site web Fleuriste)
 
   if (!body) {
     return null
@@ -145,15 +225,26 @@ function FormMessage({ className, ...props }: React.ComponentProps<'p'>) {
 
   return (
     <p
+<<<<<<< HEAD
       data-slot="form-message"
       id={formMessageId}
       className={cn('text-destructive text-sm', className)}
+=======
+      ref={ref}
+      id={formMessageId}
+      className={cn('text-sm font-medium text-destructive', className)}
+>>>>>>> c418e50 (Site web Fleuriste)
       {...props}
     >
       {body}
     </p>
   )
+<<<<<<< HEAD
 }
+=======
+})
+FormMessage.displayName = 'FormMessage'
+>>>>>>> c418e50 (Site web Fleuriste)
 
 export {
   useFormField,

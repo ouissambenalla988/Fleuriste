@@ -24,4 +24,12 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+<<<<<<< HEAD
 next-env.d.ts
+=======
+next-env.d.ts
+
+# uploaded images (keep the folder but ignore uploaded files)
+/public/uploads/*
+!/public/uploads/.gitkeep
+>>>>>>> c418e50 (Site web Fleuriste)

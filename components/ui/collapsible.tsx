@@ -2,6 +2,7 @@
 
 import * as CollapsiblePrimitive from '@radix-ui/react-collapsible'
 
+<<<<<<< HEAD
 function Collapsible({
   ...props
 }: React.ComponentProps<typeof CollapsiblePrimitive.Root>) {
@@ -29,5 +30,12 @@ function CollapsibleContent({
     />
   )
 }
+=======
+const Collapsible = CollapsiblePrimitive.Root
+
+const CollapsibleTrigger = CollapsiblePrimitive.CollapsibleTrigger
+
+const CollapsibleContent = CollapsiblePrimitive.CollapsibleContent
+>>>>>>> c418e50 (Site web Fleuriste)
 
 export { Collapsible, CollapsibleTrigger, CollapsibleContent }

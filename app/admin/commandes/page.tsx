@@ -1,7 +1,11 @@
 "use client";
 
+<<<<<<< HEAD
 import { useState } from "react";
 import { useAdminStore } from "@/lib/admin-store";
+=======
+import { useEffect, useState } from "react";
+>>>>>>> c418e50 (Site web Fleuriste)
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -50,12 +54,51 @@ import {
 import type { Order } from "@/lib/data";
 
 export default function OrdersPage() {
+<<<<<<< HEAD
   const { orders, updateOrderStatus, deleteOrder } = useAdminStore();
+=======
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+>>>>>>> c418e50 (Site web Fleuriste)
   const [searchQuery, setSearchQuery] = useState("");
   const [filterStatus, setFilterStatus] = useState<string>("all");
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [deleteConfirm, setDeleteConfirm] = useState<number | null>(null);
 
+<<<<<<< HEAD
+=======
+  const toNumber = (value: unknown) =>
+    typeof value === "number" ? value : Number(value ?? 0);
+
+  const isUnread = (order: Order) => !order.is_read;
+
+  const fetchOrders = async () => {
+    setIsLoading(true);
+    setLoadError(null);
+    try {
+      const res = await fetch("/api/orders", { cache: "no-store" });
+      if (!res.ok) {
+        throw new Error(`Erreur serveur: ${res.status}`);
+      }
+      const data: Order[] = await res.json();
+      setOrders(data);
+    } catch (error) {
+      setLoadError(
+        error instanceof Error
+          ? error.message
+          : "Impossible de charger les commandes"
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchOrders();
+  }, []);
+
+>>>>>>> c418e50 (Site web Fleuriste)
   const filteredOrders = orders
     .filter((order) => {
       const matchesSearch =
@@ -71,9 +114,77 @@ export default function OrdersPage() {
         new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
     );
 
+<<<<<<< HEAD
   const handleDelete = (id: number) => {
     deleteOrder(id);
     setDeleteConfirm(null);
+=======
+  const handleDelete = async (id: number) => {
+    try {
+      const res = await fetch(`/api/orders?id=${id}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) {
+        throw new Error(`Erreur suppression: ${res.status}`);
+      }
+      setOrders((prev) => prev.filter((o) => o.id !== id));
+      setDeleteConfirm(null);
+      if (selectedOrder?.id === id) setSelectedOrder(null);
+    } catch (error) {
+      setLoadError(
+        error instanceof Error
+          ? error.message
+          : "Suppression impossible"
+      );
+    }
+  };
+
+  const handleMarkRead = async (id: number, read = true) => {
+    try {
+      const res = await fetch("/api/orders", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, is_read: read }),
+      });
+      if (!res.ok) {
+        throw new Error(`Erreur mise à jour: ${res.status}`);
+      }
+      setOrders((prev) =>
+        prev.map((o) => (o.id === id ? { ...o, is_read: read } : o))
+      );
+      if (selectedOrder?.id === id) {
+        setSelectedOrder({ ...selectedOrder, is_read: read });
+      }
+    } catch (error) {
+      setLoadError(
+        error instanceof Error
+          ? error.message
+          : "Mise à jour de lecture impossible"
+      );
+    }
+  };
+
+  const handleStatusUpdate = async (id: number, status: Order["status"]) => {
+    try {
+      const res = await fetch("/api/orders", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, status }),
+      });
+      if (!res.ok) {
+        throw new Error(`Erreur mise à jour: ${res.status}`);
+      }
+      setOrders((prev) =>
+        prev.map((o) => (o.id === id ? { ...o, status } : o))
+      );
+    } catch (error) {
+      setLoadError(
+        error instanceof Error
+          ? error.message
+          : "Mise à jour du statut impossible"
+      );
+    }
+>>>>>>> c418e50 (Site web Fleuriste)
   };
 
   const getStatusBadge = (status: string) => {
@@ -131,6 +242,14 @@ export default function OrdersPage() {
             color: "text-foreground",
           },
           {
+<<<<<<< HEAD
+=======
+            label: "Non lues",
+            value: orders.filter((o) => isUnread(o)).length,
+            color: "text-red-500",
+          },
+          {
+>>>>>>> c418e50 (Site web Fleuriste)
             label: "En attente",
             value: orders.filter((o) => o.status === "pending").length,
             color: "text-orange-500",
@@ -199,13 +318,39 @@ export default function OrdersPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
+<<<<<<< HEAD
                 {filteredOrders.length > 0 ? (
+=======
+                {isLoading ? (
+                  <TableRow>
+                    <TableCell colSpan={6} className="py-12 text-center">
+                      <p className="text-muted-foreground">
+                        Chargement des commandes...
+                      </p>
+                    </TableCell>
+                  </TableRow>
+                ) : loadError ? (
+                  <TableRow>
+                    <TableCell colSpan={6} className="py-12 text-center">
+                      <p className="text-destructive">{loadError}</p>
+                    </TableCell>
+                  </TableRow>
+                ) : filteredOrders.length > 0 ? (
+>>>>>>> c418e50 (Site web Fleuriste)
                   filteredOrders.map((order) => (
                     <TableRow key={order.id}>
                       <TableCell>
                         <p className="font-mono font-medium">
                           {order.order_number}
                         </p>
+<<<<<<< HEAD
+=======
+                        {isUnread(order) && (
+                          <Badge className="mt-1" variant="secondary">
+                            Non lue
+                          </Badge>
+                        )}
+>>>>>>> c418e50 (Site web Fleuriste)
                       </TableCell>
                       <TableCell>
                         <div>
@@ -226,7 +371,11 @@ export default function OrdersPage() {
                       </TableCell>
                       <TableCell>
                         <p className="font-semibold text-primary">
+<<<<<<< HEAD
                           {order.total_amount.toFixed(2)} DH
+=======
+                          {toNumber(order.total_amount).toFixed(2)} DH
+>>>>>>> c418e50 (Site web Fleuriste)
                         </p>
                       </TableCell>
                       <TableCell>{getStatusBadge(order.status)}</TableCell>
@@ -235,10 +384,32 @@ export default function OrdersPage() {
                           <Button
                             variant="ghost"
                             size="icon"
+<<<<<<< HEAD
                             onClick={() => setSelectedOrder(order)}
                           >
                             <Eye className="h-4 w-4" />
                           </Button>
+=======
+                            onClick={() => {
+                              setSelectedOrder(order);
+                              if (isUnread(order)) {
+                                handleMarkRead(order.id, true);
+                              }
+                            }}
+                          >
+                            <Eye className="h-4 w-4" />
+                          </Button>
+                          {isUnread(order) && (
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              onClick={() => handleMarkRead(order.id, true)}
+                              title="Marquer comme lue"
+                            >
+                              <Mail className="h-4 w-4" />
+                            </Button>
+                          )}
+>>>>>>> c418e50 (Site web Fleuriste)
                           <Button
                             variant="ghost"
                             size="icon"
@@ -305,7 +476,11 @@ export default function OrdersPage() {
                   <Select
                     value={selectedOrder.status}
                     onValueChange={(value: Order["status"]) => {
+<<<<<<< HEAD
                       updateOrderStatus(selectedOrder.id, value);
+=======
+                      handleStatusUpdate(selectedOrder.id, value);
+>>>>>>> c418e50 (Site web Fleuriste)
                       setSelectedOrder({ ...selectedOrder, status: value });
                     }}
                   >
@@ -399,11 +574,19 @@ export default function OrdersPage() {
                             <div>
                               <p className="font-medium">{item.product_name}</p>
                               <p className="text-sm text-muted-foreground">
+<<<<<<< HEAD
                                 Qté: {item.quantity} x {item.price.toFixed(2)} DH
                               </p>
                             </div>
                             <p className="font-semibold">
                               {(item.quantity * item.price).toFixed(2)} DH
+=======
+                                Qté: {item.quantity} x {toNumber(item.price).toFixed(2)} DH
+                              </p>
+                            </div>
+                            <p className="font-semibold">
+                              {(item.quantity * toNumber(item.price)).toFixed(2)} DH
+>>>>>>> c418e50 (Site web Fleuriste)
                             </p>
                           </div>
                         ))}
@@ -417,7 +600,11 @@ export default function OrdersPage() {
                     <div className="flex items-center justify-between font-semibold">
                       <span>Total</span>
                       <span className="text-lg text-primary">
+<<<<<<< HEAD
                         {selectedOrder.total_amount.toFixed(2)} DH
+=======
+                        {toNumber(selectedOrder.total_amount).toFixed(2)} DH
+>>>>>>> c418e50 (Site web Fleuriste)
                       </span>
                     </div>
                   </CardContent>
@@ -425,6 +612,16 @@ export default function OrdersPage() {
               </div>
 
               <DialogFooter>
+<<<<<<< HEAD
+=======
+                {isUnread(selectedOrder) && (
+                  <Button
+                    onClick={() => handleMarkRead(selectedOrder.id, true)}
+                  >
+                    Marquer comme lue
+                  </Button>
+                )}
+>>>>>>> c418e50 (Site web Fleuriste)
                 <Button
                   variant="outline"
                   onClick={() => setSelectedOrder(null)}

@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
+<<<<<<< HEAD
 import { useAdminStore } from "@/lib/admin-store";
+=======
+import { useEffect, useState } from "react";
+import { useAdminStore } from "@/lib/admin-store";
+import type { Order } from "@/lib/data";
+>>>>>>> c418e50 (Site web Fleuriste)
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -17,10 +23,52 @@ import {
 } from "lucide-react";
 
 export default function AdminDashboard() {
+<<<<<<< HEAD
   const { products, categories, orders, services } = useAdminStore();
 
   const totalRevenue = orders.reduce((sum, order) => sum + order.total_amount, 0);
   const pendingOrders = orders.filter((o) => o.status === "pending").length;
+=======
+  const { products, categories, services } = useAdminStore();
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [ordersLoading, setOrdersLoading] = useState(true);
+  const [ordersError, setOrdersError] = useState<string | null>(null);
+
+  const toNumber = (value: unknown) =>
+    typeof value === "number" ? value : Number(value ?? 0);
+
+  useEffect(() => {
+    const fetchOrders = async () => {
+      setOrdersLoading(true);
+      setOrdersError(null);
+      try {
+        const res = await fetch("/api/orders", { cache: "no-store" });
+        if (!res.ok) {
+          throw new Error(`Erreur serveur: ${res.status}`);
+        }
+        const data: Order[] = await res.json();
+        setOrders(data);
+      } catch (error) {
+        setOrdersError(
+          error instanceof Error
+            ? error.message
+            : "Impossible de charger les commandes"
+        );
+      } finally {
+        setOrdersLoading(false);
+      }
+    };
+
+    fetchOrders();
+  }, []);
+
+  const totalRevenue = orders.reduce(
+    (sum, order) => sum + toNumber(order.total_amount),
+    0
+  );
+  const pendingOrders = orders.filter((o) => o.status === "pending").length;
+  const unreadOrders = orders.filter((o) => !o.is_read).length;
+>>>>>>> c418e50 (Site web Fleuriste)
   const activeProducts = products.filter((p) => p.active).length;
 
   const recentOrders = orders
@@ -48,7 +96,11 @@ export default function AdminDashboard() {
     {
       name: "Commandes",
       value: orders.length,
+<<<<<<< HEAD
       subtext: `${pendingOrders} en attente`,
+=======
+      subtext: `${pendingOrders} en attente • ${unreadOrders} non lues`,
+>>>>>>> c418e50 (Site web Fleuriste)
       icon: ShoppingCart,
       href: "/admin/commandes",
       color: "text-orange-500",
@@ -192,7 +244,17 @@ export default function AdminDashboard() {
           </Link>
         </CardHeader>
         <CardContent>
+<<<<<<< HEAD
           {recentOrders.length > 0 ? (
+=======
+          {ordersLoading ? (
+            <p className="py-8 text-center text-muted-foreground">
+              Chargement des commandes...
+            </p>
+          ) : ordersError ? (
+            <p className="py-8 text-center text-destructive">{ordersError}</p>
+          ) : recentOrders.length > 0 ? (
+>>>>>>> c418e50 (Site web Fleuriste)
             <div className="space-y-4">
               {recentOrders.map((order) => (
                 <div
@@ -216,7 +278,11 @@ export default function AdminDashboard() {
                   </div>
                   <div className="text-right">
                     <p className="font-semibold text-primary">
+<<<<<<< HEAD
                       {order.total_amount.toFixed(2)} DH
+=======
+                      {toNumber(order.total_amount).toFixed(2)} DH
+>>>>>>> c418e50 (Site web Fleuriste)
                     </p>
                     <div className="mt-1">{getStatusBadge(order.status)}</div>
                   </div>

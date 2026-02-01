@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import Image from "next/image";
 import Link from "next/link";
 import { categories, products } from "@/lib/data";
@@ -5,6 +6,69 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight } from "lucide-react";
 
 export default function CategoriesPage() {
+=======
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Card, CardContent } from "@/components/ui/card";
+import { ArrowRight } from "lucide-react";
+import type { Category } from "@/lib/data";
+import type { Product } from "@/lib/data";
+
+export default function CategoriesPage() {
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const [productsRes, categoriesRes] = await Promise.all([
+          fetch("/api/products?active=true"),
+          fetch("/api/categories"),
+        ]);
+        
+        if (!productsRes.ok || !categoriesRes.ok) {
+          throw new Error("Failed to fetch data");
+        }
+        
+        const productsData = await productsRes.json();
+        const categoriesData = await categoriesRes.json();
+        
+        // Convertir les données de la base de données au format attendu
+        const formattedProducts: Product[] = (Array.isArray(productsData) ? productsData : []).map((p: any) => ({
+          ...p,
+          price: Number(p.price) || 0,
+          old_price: p.old_price ? Number(p.old_price) : null,
+          stock: Number(p.stock) || 0,
+          featured: p.featured === 1 || p.featured === true,
+          active: p.active === 1 || p.active === true,
+        }));
+        
+        setProducts(formattedProducts);
+        setCategories(Array.isArray(categoriesData) ? categoriesData : []);
+      } catch (error) {
+        console.error("❌ Erreur lors de la récupération des données:", error);
+        setCategories([]);
+        setProducts([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    fetchData();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <p className="text-muted-foreground">Chargement...</p>
+      </div>
+    );
+  }
+>>>>>>> c418e50 (Site web Fleuriste)
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}

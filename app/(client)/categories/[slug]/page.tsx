@@ -1,25 +1,110 @@
+<<<<<<< HEAD
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getCategoryBySlug, getProductsByCategory, categories } from "@/lib/data";
+=======
+"use client";
+
+import { useEffect, useState } from "react";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+>>>>>>> c418e50 (Site web Fleuriste)
 import { ProductCard } from "@/components/client/product-card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft } from "lucide-react";
+<<<<<<< HEAD
+=======
+import type { Product } from "@/lib/data";
+import type { Category } from "@/lib/data";
+>>>>>>> c418e50 (Site web Fleuriste)
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>;
 }
 
+<<<<<<< HEAD
 export default async function CategoryPage({ params }: CategoryPageProps) {
   const { slug } = await params;
   const category = getCategoryBySlug(slug);
+=======
+export default function CategoryPage({ params }: CategoryPageProps) {
+  const [slug, setSlug] = useState<string>("");
+  const [category, setCategory] = useState<Category | null>(null);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [categoryProducts, setCategoryProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const init = async () => {
+      const resolvedParams = await params;
+      setSlug(resolvedParams.slug);
+    };
+    init();
+  }, [params]);
+
+  useEffect(() => {
+    if (!slug) return;
+    
+    const fetchData = async () => {
+      try {
+        const res = await fetch(`/api/categories/${slug}`);
+        
+        if (!res.ok) {
+          throw new Error("Failed to fetch category");
+        }
+        
+        const data = await res.json();
+        
+        // Convertir les données de la base de données au format attendu
+        const formattedProducts: Product[] = (Array.isArray(data.products) ? data.products : []).map((p: any) => ({
+          ...p,
+          price: Number(p.price) || 0,
+          old_price: p.old_price ? Number(p.old_price) : null,
+          stock: Number(p.stock) || 0,
+          featured: p.featured === 1 || p.featured === true,
+          active: p.active === 1 || p.active === true,
+        }));
+        
+        setCategory(data.category);
+        setCategoryProducts(formattedProducts);
+        
+        // Récupérer aussi toutes les catégories pour la navigation
+        const categoriesRes = await fetch("/api/categories");
+        if (categoriesRes.ok) {
+          setCategories(await categoriesRes.json());
+        }
+      } catch (error) {
+        console.error("❌ Error fetching data:", error);
+        setCategory(null);
+        setCategoryProducts([]);
+        setCategories([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    fetchData();
+  }, [slug]);
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <p className="text-muted-foreground">Chargement...</p>
+      </div>
+    );
+  }
+>>>>>>> c418e50 (Site web Fleuriste)
 
   if (!category) {
     notFound();
   }
 
+<<<<<<< HEAD
   const categoryProducts = getProductsByCategory(slug);
 
+=======
+>>>>>>> c418e50 (Site web Fleuriste)
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
